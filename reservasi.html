@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservasi Meja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+<body class="bg-[#F9F6F0] text-[#1C1917] font-sans antialiased flex flex-col min-h-screen selection:bg-[#A85334] selection:text-white">
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5"></div>
+
+  <!-- Navbar Seragam -->
+  <nav class="bg-[#F9F6F0]/90 backdrop-blur-md border-b border-[#E7E0D6] sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-[#1C1917] text-[#F9F6F0] flex items-center justify-center group-hover:bg-[#A85334] transition-colors">
+          <i data-lucide="coffee" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-tight text-[#1C1917] block leading-none">Kopi Nusantara</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-[#78716C] font-semibold">Roastery & Bistro</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-[13px] font-medium text-[#57534E]">
+        <a href="index.html#menu" class="hover:text-[#A85334] transition">Daftar Menu</a>
+        <a href="reservasi.html" class="inline-flex items-center gap-1.5 bg-[#1C1917] text-[#F9F6F0] font-semibold px-4 py-1.5 rounded-full">
+          <i data-lucide="armchair" class="w-3.5 h-3.5 text-[#E6A188]"></i>
+          <span>Reservasi Meja</span>
+        </a>
+        <a href="order-menu.html" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFECE6] text-[#1C1917] border border-[#D6CEC2] font-semibold px-4 py-1.5 rounded-full transition">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#A85334]"></i>
+          <span>Pesan Menu</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span id="user-badge" class="text-xs font-semibold bg-white border border-[#E7E0D6] text-[#1C1917] px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5"></span>
+        <button onclick="logoutUser()" class="text-xs font-semibold text-[#9E2A2B] hover:underline cursor-pointer inline-flex items-center gap-1">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="max-w-5xl w-full mx-auto px-5 py-12 flex-1 space-y-10">
+
+    <!-- Header Editorial -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E7E0D6]">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#A85334] font-bold">
+          <span class="w-6 h-[1px] bg-[#A85334]"></span>
+          <span>Langkah 01 • Table Reservation</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-[#1C1917] mt-1.5 leading-tight">
+          Pilih Sudut Meja Favoritmu
+        </h1>
+      </div>
+      <a href="order-menu.html" class="inline-flex items-center gap-2 text-xs font-semibold text-[#57534E] hover:text-[#1C1917] bg-white border border-[#E7E0D6] px-4 py-2.5 rounded-full transition">
+        <span>Halaman Pesan Menu</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- FORM PILIH MEJA (7 Kolom) -->
+      <div class="lg:col-span-7 bg-white p-7 md:p-9 rounded-[32px] border border-[#E7E0D6] shadow-sm">
+        <form id="form-reservasi" class="space-y-7">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-[#1C1917] block">Denah Area Bistro</label>
+                <span class="text-[11px] text-[#78716C]">Kapasitas kursi menyesuaikan tipe meja yang dipilih</span>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-[#78716C]">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#2F5D46]"></span> Kosong</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#9E2A2B]"></span> Terpakai</span>
+              </div>
+            </div>
+
+            <!-- Grid Kartu Meja Dinamis -->
+            <div class="grid sm:grid-cols-2 gap-4" id="table-cards-grid"></div>
+            <input type="hidden" id="rsv-meja" value="Meja 01 (Indoor - 2 Orang)" />
+          </div>
+
+          <!-- Waktu Kedatangan (Tunggal & Bersih) -->
+          <div class="pt-5 border-t border-[#F0EAE1]">
+            <label for="rsv-waktu" class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1C1917] mb-2">
+              <span>Jadwal Kedatangan *</span>
+              <span class="text-[11px] font-normal normal-case text-[#78716C]">Jam operasional 08.00 – 23.00 WIB</span>
+            </label>
+            <div class="relative">
+              <input type="datetime-local" id="rsv-waktu" required class="w-full bg-[#F9F6F0] border border-[#E7E0D6] rounded-2xl px-4 py-3 text-sm font-medium text-[#1C1917] focus:outline-none focus:border-[#A85334] focus:bg-white transition" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-[#1C1917] hover:bg-[#A85334] text-[#F9F6F0] font-semibold py-4 rounded-full text-sm transition cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm">
+            <span>Ajukan Reservasi Meja</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- STATUS & RIWAYAT RESERVASI (5 Kolom) -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+        <!-- Banner Lanjut Pesan Menu (Muncul Otomatis Jika Disetujui) -->
+        <div id="approved-cta-card" class="hidden bg-[#2F5D46] text-[#F9F6F0] p-7 rounded-[32px] space-y-3.5 shadow-sm">
+          <div class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold text-[#B6DEC9] bg-white/10 px-3 py-1 rounded-full">
+            <i data-lucide="sparkles" class="w-3 h-3"></i>
+            <span>Meja Dikonfirmasi</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold leading-snug">Mejamu Sudah Siap Ditempati.</h3>
+          <p class="text-xs text-[#DCECE4] leading-relaxed">
+            Admin telah menyetujui reservasi mejamu. Sekarang kamu bisa memesan kopi, minuman segar, dan hidangan utama langsung ke meja.
+          </p>
+          <div class="pt-1">
+            <a href="order-menu.html" class="inline-flex items-center gap-2 bg-[#F9F6F0] hover:bg-white text-[#1C1917] font-bold text-xs px-5 py-3 rounded-full transition">
+              <span>Pilih Hidangan Sekarang</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Daftar Pengajuan Meja -->
+        <div class="bg-white border border-[#E7E0D6] rounded-[32px] p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b border-[#F0EAE1]">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-[#1C1917]">Status Reservasi</h2>
+              <p class="text-[11px] text-[#78716C]">Pembaruan status otomatis dari resepsionis</p>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-[#2F5D46] animate-pulse" title="Live Sync"></span>
+          </div>
+          <div id="my-reservations-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Seragam -->
+  <footer class="bg-[#1C1917] text-[#A8A29E] border-t border-white/10 mt-12">
+    <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div class="flex items-center gap-2.5 text-[#F9F6F0]">
+        <i data-lucide="coffee" class="w-4 h-4 text-[#A85334]"></i>
+        <span class="font-serif text-lg font-bold">Kopi Nusantara & Bistro</span>
+      </div>
+      <p class="text-center">&copy; 2026 Kopi Nusantara & Bistro — Tugas UAS Desain UI/UX & Pemrograman Web</p>
+      <div class="flex gap-6 font-medium">
+        <a href="index.html" class="hover:text-white transition">Beranda</a>
+        <a href="reservasi.html" class="hover:text-white transition">Reservasi</a>
+        <a href="order-menu.html" class="hover:text-white transition">Pesan Menu</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/db.js?v=6"></script>
+  <script src="js/reservasi.js?v=6"></script>
+</body>
+</html>

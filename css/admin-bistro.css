@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap');
+
+.font-serif-bistro {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.main-sidebar {
+  background-color: #1F1A17 !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+  background-color: #B85D3B !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(184, 93, 59, 0.35);
+}
+
+.content-wrapper {
+  background-color: #F4F6F9 !important;
+}
+
+.card-primary.card-outline {
+  border-top: 3px solid #B85D3B !important;
+}
+
+.btn-copper {
+  background-color: #B85D3B;
+  border-color: #B85D3B;
+  color: #FFFFFF;
+}
+
+.btn-copper:hover {
+  background-color: #9E4B2D;
+  border-color: #9E4B2D;
+  color: #FFFFFF;
+}
+
+.btn-roast {
+  background-color: #1F1A17;
+  border-color: #1F1A17;
+  color: #FFFFFF;
+}
+
+.btn-roast:hover {
+  background-color: #9E2A2B;
+  border-color: #9E2A2B;
+  color: #FFFFFF;
+}
+
+.form-box-bistro {
+  background-color: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  border-radius: 0.4rem;
+}
+
+.table td, .table th {
+  vertical-align: middle !important;
+}
+
+/* Styling DataTables biar selaras */
+div.dataTables_wrapper div.dataTables_length select {
+  min-width: 65px;
+  border-radius: 0.25rem;
+}
+
+div.dataTables_wrapper div.dataTables_filter input {
+  border-radius: 0.25rem;
+  min-width: 200px;
+}
+
+.page-item.active .page-link {
+  background-color: #B85D3B !important;
+  border-color: #B85D3B !important;
+  color: #fff !important;
+}
+
+.page-link {
+  color: #1F1A17;
+}
+
+/* ===== UPGRADE SIDEBAR MODERN ===== */
+.main-sidebar {
+  background: linear-gradient(180deg, #1F1A17 0%, #171311 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.14) !important;
+}
+
+.brand-link {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 1rem 1rem !important;
+}
+
+.sidebar-dark-primary .nav-header {
+  color: #8F857B !important;
+  font-size: 0.65rem !important;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0.9rem 0.9rem 0.35rem !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item {
+  margin-bottom: 3px;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link {
+  border-radius: 10px !important;
+  color: #CFC6BC !important;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 0.6rem 0.85rem !important;
+  transition: all 0.18s ease !important;
+  margin: 0 6px;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link .nav-icon {
+  font-size: 0.92rem;
+  margin-right: 0.55rem;
+  color: #A89E94;
+  transition: color 0.18s ease;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  color: #FFFFFF !important;
+  transform: translateX(3px);
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover .nav-icon {
+  color: #E6A188 !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+  background: linear-gradient(135deg, #B85D3B 0%, #9E4B2D 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(184, 93, 59, 0.4) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active .nav-icon {
+  color: #FFFFFF !important;
+}
+
+/* Badge notifikasi di sidebar */
+.sidebar .badge {
+  font-size: 0.68rem !important;
+  padding: 0.25em 0.55em !important;
+  border-radius: 999px !important;
+}
+
+/* Kartu mini profil di sidebar */
+.sidebar-user-box {
+  margin: 0.75rem 10px 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ===== BRAND LOGO SIDEBAR ELEGAN ===== */
+.bistro-brand {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  padding: 1.05rem 1rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s ease;
+}
+
+.bistro-brand:hover {
+  opacity: 0.92;
+}
+
+.bistro-logo-mark {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #C86D4A 0%, #8E4125 100%);
+  border: 1px solid rgba(255, 224, 206, 0.28);
+  box-shadow: 0 6px 14px rgba(184, 93, 59, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFF8F3;
+  font-size: 1rem;
+}
+
+.bistro-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+.bistro-title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #FAF6F0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.bistro-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #B6A99D;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.bistro-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #D97B56;
+  display: inline-block;
+}
+
+/* Rapi saat sidebar di-collapse */
+.sidebar-collapse .bistro-brand {
+  justify-content: center;
+  padding: 1rem 0 !important;
+}
+
+.sidebar-collapse .bistro-brand-text {
+  display: none !important;
+}

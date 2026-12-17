@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" />
+  <link rel="stylesheet" href="css/admin-bistro.css?v=17" />
+  <style>
+    .dash-banner {
+      background: linear-gradient(125deg, #1F1A17 0%, #3A2A22 60%, #7C3F28 100%);
+      border-radius: 14px;
+      color: #FAF7F2;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 10px 25px rgba(31, 26, 23, 0.14);
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid #EAEAEA;
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      height: 100%;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+    .kpi-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .quick-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #E9ECEF;
+      border-radius: 10px;
+      color: #1F1A17;
+      background: #F8F9FA;
+      transition: all 0.15s ease;
+      margin-bottom: 0.6rem;
+    }
+    .quick-action-btn:hover {
+      background: #FFF5F0;
+      border-color: #B85D3B;
+      color: #B85D3B;
+      text-decoration: none;
+    }
+    .table-clean thead th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6C757D;
+      border-top: none;
+      background: #F8F9FA;
+    }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light border-bottom">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="index.html" target="_blank" class="nav-link font-weight-bold" style="color:#B85D3B;">
+          <i class="fas fa-external-link-alt mr-1"></i> Lihat Website Pelanggan
+        </a>
+      </li>
+    </ul>
+    <ul class="navbar-nav ml-auto align-items-center">
+      <li class="nav-item mr-3 d-none d-md-block">
+        <span class="badge badge-light border px-2 py-1 text-muted">
+          <i class="fas fa-circle text-success mr-1" style="font-size:0.5rem;"></i> Sistem Aktif
+        </span>
+      </li>
+      <li class="nav-item">
+        <button onclick="logoutAdmin()" class="btn btn-sm btn-roast">
+          <i class="fas fa-sign-out-alt mr-1"></i> Keluar
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Sidebar Seragam -->
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand -->
+    <!-- Brand Logo Modern -->
+    <a href="admin-dashboard.html" class="brand-link bistro-brand">
+      <div class="bistro-logo-mark">
+        <i class="fas fa-mug-hot"></i>
+      </div>
+      <div class="bistro-brand-text brand-text">
+        <div class="bistro-title font-serif-bistro">Kopi Nusantara</div>
+        <div class="bistro-sub">
+          <span class="bistro-dot"></span> Bistro &bull; Back-Office
+        </div>
+      </div>
+    </a>
+
+    <div class="sidebar">
+    
+
+      <!-- Menu Navigasi Terstruktur -->
+      <nav class="mt-1">
+        <ul class="nav nav-pills nav-sidebar flex-column">
+          <li class="nav-header">UTAMA</li>
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link active">
+              <i class="nav-icon fas fa-chart-pie"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
+
+          <li class="nav-header">OPERASIONAL</li>
+          <li class="nav-item">
+            <a href="admin-meja.html" class="nav-link">
+              <i class="nav-icon fas fa-chair"></i>
+              <p>Reservasi Meja</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-pesanan.html" class="nav-link">
+              <i class="nav-icon fas fa-concierge-bell"></i>
+              <p>Pesanan Dapur</p>
+            </a>
+          </li>
+
+          <li class="nav-header">DATA MASTER</li>
+          <li class="nav-item">
+            <a href="admin-menu.html" class="nav-link">
+              <i class="nav-icon fas fa-mug-hot"></i>
+              <p>Kelola Data Menu</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-member.html" class="nav-link">
+              <i class="nav-icon fas fa-users-cog"></i>
+              <p>Kelola Data User</p>
+            </a>
+          </li>
+
+          <li class="nav-header">SISTEM</li>
+          <li class="nav-item">
+            <a href="index.html" target="_blank" class="nav-link">
+              <i class="nav-icon fas fa-external-link-alt"></i>
+              <p>Web Pelanggan</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" onclick="logoutAdmin(); return false;" class="nav-link text-danger">
+              <i class="nav-icon fas fa-sign-out-alt text-danger"></i>
+              <p>Keluar</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Konten Utama -->
+  <div class="content-wrapper">
+    <section class="content pt-3 pb-4">
+      <div class="container-fluid">
+
+        <!-- 1. HERO BANNER SAPAAN -->
+        <div class="dash-banner mb-4 d-flex flex-wrap justify-content-between align-items-center">
+          <div>
+            <span class="text-uppercase font-weight-bold d-block mb-1" style="font-size:0.68rem;letter-spacing:0.18em;color:#E6A188;">
+              <i class="fas fa-store mr-1"></i> Kopi Nusantara & Bistro • Panel Pengelola
+            </span>
+            <h1 id="dash-greeting" class="font-serif-bistro font-weight-bold mb-1" style="font-size:2rem;line-height:1.15;">
+              Selamat Datang, Admin
+            </h1>
+            <p id="dash-date" class="mb-0 small" style="color:#D6CEC2;">Memuat tanggal...</p>
+          </div>
+          <div class="mt-3 mt-md-0">
+            <a href="admin-meja.html" class="btn btn-sm btn-copper px-3 mr-2">
+              <i class="fas fa-chair mr-1"></i> Verifikasi Meja
+            </a>
+            <a href="admin-pesanan.html" class="btn btn-sm btn-light px-3 font-weight-bold text-dark">
+              <i class="fas fa-concierge-bell mr-1" style="color:#B85D3B;"></i> Pantau Dapur
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. 4 KARTU KPI UTAMA -->
+        <div class="row mb-3">
+          <div class="col-xl-3 col-sm-6 mb-3">
+            <div class="kpi-card" style="border-left:4px solid #B85D3B;">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="text-muted text-uppercase font-weight-bold" style="font-size:0.68rem;letter-spacing:0.06em;">Omzet Selesai</span>
+                  <h3 id="stat-revenue" class="font-weight-bold mb-1 mt-1" style="color:#1F1A17;font-size:1.45rem;">Rp 0</h3>
+                  <small class="text-success font-weight-bold"><i class="fas fa-check-circle mr-1"></i><span id="stat-done-orders">0</span> pesanan selesai</small>
+                </div>
+                <div class="kpi-icon" style="background:#FFF2EC;color:#B85D3B;">
+                  <i class="fas fa-wallet"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-sm-6 mb-3">
+            <div class="kpi-card" style="border-left:4px solid #E0A800;">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="text-muted text-uppercase font-weight-bold" style="font-size:0.68rem;letter-spacing:0.06em;">Meja Menunggu ACC</span>
+                  <h3 id="stat-pending-rsv" class="font-weight-bold mb-1 mt-1" style="color:#1F1A17;font-size:1.45rem;">0</h3>
+                  <small class="text-muted"><span id="stat-active-tables" class="font-weight-bold text-dark">0</span> meja sedang terpakai</small>
+                </div>
+                <div class="kpi-icon" style="background:#FFF8E1;color:#C69500;">
+                  <i class="fas fa-chair"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-sm-6 mb-3">
+            <div class="kpi-card" style="border-left:4px solid #2F5D46;">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="text-muted text-uppercase font-weight-bold" style="font-size:0.68rem;letter-spacing:0.06em;">Pesanan Diproses</span>
+                  <h3 id="stat-active-orders" class="font-weight-bold mb-1 mt-1" style="color:#1F1A17;font-size:1.45rem;">0</h3>
+                  <small class="text-muted">Total <span id="stat-total-orders" class="font-weight-bold text-dark">0</span> transaksi masuk</small>
+                </div>
+                <div class="kpi-icon" style="background:#E8F3ED;color:#2F5D46;">
+                  <i class="fas fa-utensils"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-sm-6 mb-3">
+            <div class="kpi-card" style="border-left:4px solid #1F1A17;">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="text-muted text-uppercase font-weight-bold" style="font-size:0.68rem;letter-spacing:0.06em;">Katalog & User</span>
+                  <h3 id="stat-menus" class="font-weight-bold mb-1 mt-1" style="color:#1F1A17;font-size:1.45rem;">0 Menu</h3>
+                  <small class="text-muted"><span id="stat-users" class="font-weight-bold text-dark">0</span> akun user terdaftar</small>
+                </div>
+                <div class="kpi-icon" style="background:#EFECE9;color:#1F1A17;">
+                  <i class="fas fa-mug-hot"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. GRID UTAMA: KIRI (TABEL TERBARU) & KANAN (GRAFIK + PINTASAN) -->
+        <div class="row">
+          <!-- Kolom Kiri (8 kolom) -->
+          <div class="col-lg-8">
+            <!-- Tabel Reservasi Meja Terbaru -->
+            <div class="card card-primary card-outline mb-3">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title font-weight-bold mb-0">
+                  <i class="fas fa-clock mr-2" style="color:#B85D3B;"></i>Reservasi Meja Terbaru
+                </h3>
+                <a href="admin-meja.html" class="btn btn-xs btn-outline-secondary ml-auto">Kelola Semua</a>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover table-clean mb-0">
+                    <thead>
+                      <tr>
+                        <th width="90">Kode</th>
+                        <th>Pemesan</th>
+                        <th>Meja</th>
+                        <th width="140">Jadwal</th>
+                        <th width="130">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-rsv-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabel Pesanan Dapur Terbaru -->
+            <div class="card card-primary card-outline">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title font-weight-bold mb-0">
+                  <i class="fas fa-fire mr-2" style="color:#2F5D46;"></i>Pesanan Dapur Terbaru
+                </h3>
+                <a href="admin-pesanan.html" class="btn btn-xs btn-outline-secondary ml-auto">Kelola Semua</a>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover table-clean mb-0">
+                    <thead>
+                      <tr>
+                        <th width="95">Order ID</th>
+                        <th>Pemesan & Meja</th>
+                        <th width="120">Total</th>
+                        <th width="110">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-order-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan (4 kolom) -->
+          <div class="col-lg-4">
+            <!-- Grafik Komposisi Menu -->
+            <div class="card card-outline card-primary mb-3">
+              <div class="card-header">
+                <h3 class="card-title font-weight-bold mb-0">
+                  <i class="fas fa-chart-pie mr-2" style="color:#B85D3B;"></i>Komposisi Menu
+                </h3>
+              </div>
+              <div class="card-body">
+                <div style="height:210px;position:relative;">
+                  <canvas id="chart-kategori"></canvas>
+                </div>
+                <div class="mt-3 pt-2 border-top d-flex justify-content-between small text-muted">
+                  <span>Tersedia: <strong id="stat-ready-menu" class="text-success">0</strong></span>
+                  <span>Habis: <strong id="stat-empty-menu" class="text-danger">0</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pintasan Cepat Admin -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title font-weight-bold mb-0">
+                  <i class="fas fa-bolt mr-2" style="color:#B85D3B;"></i>Aksi Cepat
+                </h3>
+              </div>
+              <div class="card-body pb-2">
+                <a href="admin-menu.html" class="quick-action-btn">
+                  <i class="fas fa-plus-circle" style="color:#B85D3B;"></i>
+                  <div>
+                    <div class="font-weight-bold small">Tambah / Ubah Menu</div>
+                    <small class="text-muted">Atur harga, foto & stok menu</small>
+                  </div>
+                </a>
+                <a href="admin-meja.html" class="quick-action-btn">
+                  <i class="fas fa-check-double" style="color:#2F5D46;"></i>
+                  <div>
+                    <div class="font-weight-bold small">ACC / Kosongkan Meja</div>
+                    <small class="text-muted">Kelola status reservasi aktif</small>
+                  </div>
+                </a>
+                <a href="admin-member.html" class="quick-action-btn mb-0">
+                  <i class="fas fa-user-plus" style="color:#1F1A17;"></i>
+                  <div>
+                    <div class="font-weight-bold small">Kelola Akun User</div>
+                    <small class="text-muted">Tambah atau hapus akun pelanggan</small>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <footer class="main-footer text-xs">
+    <strong>Kopi Nusantara & Bistro</strong> — Sistem Informasi Manajemen Kafe & Restoran
+  </footer>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<!-- Chart.js untuk grafik ringkas -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+<script src="js/db.js?v=17"></script>
+<script src="js/admin-common.js?v=17"></script>
+<script>
+  let kategoriChartInstance = null;
+
+  function setGreeting() {
+    const now = new Date();
+    const hour = now.getHours();
+    let sapaan = 'Selamat Malam';
+    if (hour >= 4 && hour < 11) sapaan = 'Selamat Pagi';
+    else if (hour >= 11 && hour < 15) sapaan = 'Selamat Siang';
+    else if (hour >= 15 && hour < 18) sapaan = 'Selamat Sore';
+
+    document.getElementById('dash-greeting').textContent = `${sapaan}, Admin`;
+    document.getElementById('dash-date').textContent = now.toLocaleDateString('id-ID', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+  }
+
+  function renderDashboardStats() {
+    const menus = getData(DB_KEYS.MENUS);
+    const rsv = getData(DB_KEYS.RESERVATIONS);
+    const orders = getData(DB_KEYS.ORDERS);
+    const users = getData(DB_KEYS.USERS);
+
+    const doneOrders = orders.filter(o => o.status === 'Selesai');
+    const activeOrders = orders.filter(o => o.status === 'Diproses');
+    const totalRevenue = doneOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+    document.getElementById('stat-revenue').textContent = formatRupiah(totalRevenue);
+    document.getElementById('stat-done-orders').textContent = doneOrders.length;
+    document.getElementById('stat-pending-rsv').textContent = rsv.filter(r => r.status === 'Menunggu ACC').length;
+    document.getElementById('stat-active-tables').textContent = rsv.filter(r => r.status === 'Disetujui').length;
+    document.getElementById('stat-active-orders').textContent = activeOrders.length;
+    document.getElementById('stat-total-orders').textContent = orders.length;
+    document.getElementById('stat-menus').textContent = `${menus.length} Menu`;
+    document.getElementById('stat-users').textContent = users.length;
+    document.getElementById('stat-ready-menu').textContent = menus.filter(m => m.stok === 'Tersedia').length;
+    document.getElementById('stat-empty-menu').textContent = menus.filter(m => m.stok === 'Habis').length;
+
+    // Tabel Reservasi Terbaru
+    const rsvBody = document.getElementById('dash-rsv-body');
+    rsvBody.innerHTML = rsv.slice(0, 5).map(r => {
+      let badge = r.status === 'Disetujui' ? 'badge-success' : r.status === 'Menunggu ACC' ? 'badge-warning' : r.status === 'Ditolak' ? 'badge-danger' : 'badge-secondary';
+      return `
+        <tr>
+          <td><span class="badge badge-light border">${r.id}</span></td>
+          <td class="font-weight-bold">${r.pemesan}</td>
+          <td>${r.meja.split(' (')[0]}</td>
+          <td><small class="text-muted">${r.waktu}</small></td>
+          <td><span class="badge ${badge}">${r.status}</span></td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="5" class="text-center text-muted py-4">Belum ada data reservasi.</td></tr>';
+
+    // Tabel Pesanan Dapur Terbaru
+    const orderBody = document.getElementById('dash-order-body');
+    orderBody.innerHTML = orders.slice(0, 5).map(o => {
+      let badge = o.status === 'Selesai' ? 'badge-success' : 'badge-warning';
+      return `
+        <tr>
+          <td><span class="badge badge-light border">${o.id}</span></td>
+          <td>
+            <div class="font-weight-bold">${o.pemesan}</div>
+            <small class="text-muted">${o.meja}</small>
+          </td>
+          <td class="font-weight-bold" style="color:#B85D3B;">${formatRupiah(o.total)}</td>
+          <td><span class="badge ${badge}">${o.status}</span></td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="4" class="text-center text-muted py-4">Belum ada pesanan masuk.</td></tr>';
+
+    // Grafik Donut Kategori Menu
+    const countKopi = menus.filter(m => m.kategori === 'Kopi').length;
+    const countNonKopi = menus.filter(m => m.kategori === 'Non-Kopi').length;
+    const countMakanan = menus.filter(m => m.kategori === 'Makanan').length;
+
+    const ctx = document.getElementById('chart-kategori').getContext('2d');
+    if (kategoriChartInstance) kategoriChartInstance.destroy();
+    kategoriChartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Kopi', 'Non-Kopi', 'Makanan'],
+        datasets: [{
+          data: [countKopi, countNonKopi, countMakanan],
+          backgroundColor: ['#B85D3B', '#2F5D46', '#1F1A17'],
+          borderWidth: 2,
+          borderColor: '#FFFFFF'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, padding: 14, font: { size: 12 } }
+          }
+        }
+      }
+    });
+
+    if (typeof updateSidebarBadges === 'function') updateSidebarBadges();
+  }
+
+  setGreeting();
+  renderDashboardStats();
+  window.addEventListener('storage', renderDashboardStats);
+</script>
+</body>
+</html>

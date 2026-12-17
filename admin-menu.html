@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Data Menu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" />
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+  <link rel="stylesheet" href="css/admin-bistro.css?v=16" />
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a></li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="index.html" target="_blank" class="nav-link font-weight-bold" style="color:#B85D3B;">
+          <i class="fas fa-external-link-alt mr-1"></i> Buka Halaman Pelanggan
+        </a>
+      </li>
+    </ul>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <button onclick="logoutAdmin()" class="btn btn-sm btn-roast"><i class="fas fa-sign-out-alt mr-1"></i> Keluar</button>
+      </li>
+    </ul>
+  </nav>
+
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand -->
+   <!-- Brand Logo Modern -->
+    <a href="admin-dashboard.html" class="brand-link bistro-brand">
+      <div class="bistro-logo-mark">
+        <i class="fas fa-mug-hot"></i>
+      </div>
+      <div class="bistro-brand-text brand-text">
+        <div class="bistro-title font-serif-bistro">Kopi Nusantara</div>
+        <div class="bistro-sub">
+          <span class="bistro-dot"></span> Bistro &bull; Back-Office
+        </div>
+      </div>
+    </a>
+
+    <div class="sidebar">
+
+      <!-- Menu Navigasi Terstruktur -->
+      <nav class="mt-1">
+        <ul class="nav nav-pills nav-sidebar flex-column">
+          <li class="nav-header">UTAMA</li>
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="nav-icon fas fa-chart-pie"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
+
+          <li class="nav-header">OPERASIONAL</li>
+          <li class="nav-item">
+            <a href="admin-meja.html" class="nav-link">
+              <i class="nav-icon fas fa-chair"></i>
+              <p>Reservasi Meja</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-pesanan.html" class="nav-link">
+              <i class="nav-icon fas fa-concierge-bell"></i>
+              <p>Pesanan Dapur</p>
+            </a>
+          </li>
+
+          <li class="nav-header">DATA MASTER</li>
+          <li class="nav-item">
+            <a href="admin-menu.html" class="nav-link active">
+              <i class="nav-icon fas fa-mug-hot"></i>
+              <p>Kelola Data Menu</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-member.html" class="nav-link">
+              <i class="nav-icon fas fa-users-cog"></i>
+              <p>Kelola Data User</p>
+            </a>
+          </li>
+
+          <li class="nav-header">SISTEM</li>
+          <li class="nav-item">
+            <a href="index.html" target="_blank" class="nav-link">
+              <i class="nav-icon fas fa-external-link-alt"></i>
+              <p>Web Pelanggan</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" onclick="logoutAdmin(); return false;" class="nav-link text-danger">
+              <i class="nav-icon fas fa-sign-out-alt text-danger"></i>
+              <p>Keluar</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Konten Utama -->
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid">
+        <span class="text-uppercase font-weight-bold" style="font-size:0.68rem;letter-spacing:0.16em;color:#B85D3B;">Modul Katalog</span>
+        <h1 class="m-0 font-serif-bistro font-weight-bold" style="font-size:2rem;">Manajemen Data Menu</h1>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+        <!-- Card 1: Form Tambah / Ubah Menu -->
+        <div class="card card-primary card-outline">
+          <div class="card-header">
+            <h3 class="card-title font-weight-bold mb-0"><i class="fas fa-plus-circle mr-2" style="color:#B85D3B;"></i>Tambah / Ubah Data Menu</h3>
+          </div>
+          <div class="card-body">
+            <form id="form-menu" class="row p-3 form-box-bistro mx-0">
+              <input type="hidden" id="menu-id" />
+              <div class="col-md-4 mb-2">
+                <label class="small font-weight-bold">Nama Menu *</label>
+                <input type="text" id="menu-nama" class="form-control form-control-sm" required placeholder="Contoh: Es Kopi Susu Gula Aren" />
+              </div>
+              <div class="col-md-2 mb-2">
+                <label class="small font-weight-bold">Kategori *</label>
+                <select id="menu-kategori" class="form-control form-control-sm">
+                  <option value="Kopi">Kopi</option>
+                  <option value="Non-Kopi">Non-Kopi</option>
+                  <option value="Makanan">Makanan</option>
+                </select>
+              </div>
+              <div class="col-md-2 mb-2">
+                <label class="small font-weight-bold">Harga (Rp) *</label>
+                <input type="number" id="menu-harga" class="form-control form-control-sm" required min="0" placeholder="25000" />
+              </div>
+              <div class="col-md-2 mb-2">
+                <label class="small font-weight-bold">Status Stok</label>
+                <select id="menu-stok" class="form-control form-control-sm">
+                  <option value="Tersedia">Tersedia</option>
+                  <option value="Habis">Habis</option>
+                </select>
+              </div>
+              <div class="col-md-2 mb-2">
+                <label class="small font-weight-bold">URL Gambar</label>
+                <input type="text" id="menu-gambar" class="form-control form-control-sm" placeholder="https://..." />
+              </div>
+              <div class="col-md-12 mb-2">
+                <label class="small font-weight-bold">Deskripsi Singkat</label>
+                <input type="text" id="menu-deskripsi" class="form-control form-control-sm" placeholder="Contoh: Espresso house blend dengan gula aren organik dan susu segar." />
+              </div>
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn btn-copper btn-sm px-3"><i class="fas fa-save mr-1"></i> Simpan Menu</button>
+                <button type="button" onclick="resetMenuForm()" class="btn btn-outline-secondary btn-sm">Batal</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Card 2: Tabel DataTables -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title font-weight-bold mb-0"><i class="fas fa-table mr-2" style="color:#B85D3B;"></i>Daftar Menu Bistro</h3>
+          </div>
+          <div class="card-body">
+            <!-- Bar Filter Kategori & Stok -->
+            <div class="row mb-3 align-items-center p-2 form-box-bistro mx-0">
+              <div class="col-md-6 mb-2 mb-md-0">
+                <p class="small text-muted mb-0">
+                  <i class="fas fa-info-circle mr-1" style="color:#B85D3B;"></i>
+                  Gunakan filter kategori atau stok untuk menyaring katalog menu dengan cepat.
+                </p>
+              </div>
+              <div class="col-md-3 mb-2 mb-md-0">
+                <select id="filter-kategori-menu" onchange="renderMenuTable()" class="form-control form-control-sm">
+                  <option value="">Semua Kategori</option>
+                  <option value="Kopi">Kopi</option>
+                  <option value="Non-Kopi">Non-Kopi</option>
+                  <option value="Makanan">Makanan</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select id="filter-stok-menu" onchange="renderMenuTable()" class="form-control form-control-sm">
+                  <option value="">Semua Stok</option>
+                  <option value="Tersedia">Tersedia</option>
+                  <option value="Habis">Habis</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tabel Data Menu -->
+            <div class="table-responsive">
+              <table id="datatable-menu" class="table table-bordered table-striped table-hover w-100">
+                <thead class="thead-light">
+                  <tr>
+                    <th width="70">Foto</th>
+                    <th>Nama Menu</th>
+                    <th width="110">Kategori</th>
+                    <th width="120">Harga</th>
+                    <th width="100">Stok</th>
+                    <th width="110">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-menu-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="main-footer text-xs">
+    <strong>Kopi Nusantara & Bistro</strong> — Sistem Informasi Manajemen Kafe & Restoran
+  </footer>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+<script src="js/db.js?v=16"></script>
+<script src="js/admin-common.js?v=16"></script>
+<script src="js/admin-menu.js?v=16"></script>
+</body>
+</html>
